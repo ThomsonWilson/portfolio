@@ -1,12 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Thomson Wilson | Portfolio</title>
+<title>Thomson Wilson | Software Developer Portfolio</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
 
@@ -14,16 +14,16 @@
 
 <script>
 tailwind.config = {
-theme:{
-extend:{
-fontFamily:{
-sans:['Outfit','sans-serif'],
-serif:['Playfair Display','serif']
+theme: {
+extend: {
+fontFamily: {
+sans: ['Outfit', 'sans-serif'],
+serif: ['Playfair Display', 'serif']
 },
-colors:{
-roseGold:'#E0BFB8',
-onyx:'#0A0A0A',
-charcoal:'#121212'
+colors: {
+roseGold: '#E0BFB8',
+onyx: '#0A0A0A',
+charcoal: '#121212'
 }
 }
 }
@@ -31,258 +31,238 @@ charcoal:'#121212'
 </script>
 
 <style>
+html { scroll-behavior: smooth; }
 
-html{scroll-behavior:smooth;}
-
-.reveal-up{opacity:0;transform:translateY(50px);transition:1s}
-.reveal-left{opacity:0;transform:translateX(-50px);transition:1s}
-.reveal-zoom{opacity:0;transform:scale(.9);transition:1s}
-
-.active{opacity:1;transform:translate(0)}
-
-.glass{
-background:rgba(18,18,18,.75);
-backdrop-filter:blur(12px);
-border:1px solid rgba(224,191,184,.15);
+.reveal-up,
+.reveal-left,
+.reveal-zoom {
+opacity: 0;
+transition: 1s;
 }
 
-.rose-gradient{
-background:linear-gradient(135deg,#E0BFB8,#B38B82);
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
+.reveal-up { transform: translateY(50px); }
+.reveal-left { transform: translateX(-50px); }
+.reveal-zoom { transform: scale(.9); }
+
+.active {
+opacity: 1;
+transform: translate(0) scale(1);
 }
 
-.img-box{
-position:relative;
-height:480px;
-overflow:hidden;
-border-radius:2rem;
+.glass {
+background: rgba(18,18,18,.75);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(224,191,184,.15);
 }
 
-.slide{
-position:absolute;
-width:100%;
-height:100%;
-object-fit:cover;
-opacity:0;
-transition:opacity 1.2s;
+.rose-gradient {
+background: linear-gradient(135deg,#E0BFB8,#B38B82);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
 }
 
-.slide.active{opacity:1}
-
-/* vertical carousel */
-
-.vertical-carousel{
-height:160px;
-overflow:hidden;
-position:relative;
+.img-box {
+position: relative;
+height: 480px;
+overflow: hidden;
+border-radius: 2rem;
 }
 
-.carousel-inner{
-position:absolute;
-width:100%;
-animation:scrollY 15s linear infinite;
+.slide {
+position: absolute;
+width: 100%;
+height: 100%;
+object-fit: cover;
+opacity: 0;
+transition: opacity 1.2s;
 }
 
-@keyframes scrollY{
+.slide.active { opacity: 1; }
 
-0%{transform:translateY(0)}
-100%{transform:translateY(-50%)}
-
+.vertical-carousel {
+height: 160px;
+overflow: hidden;
+position: relative;
 }
 
-#proj-grid::-webkit-scrollbar{
-height:4px
+.carousel-inner {
+position: absolute;
+width: 100%;
+animation: scrollY 15s linear infinite;
 }
 
-#proj-grid::-webkit-scrollbar-thumb{
-background:#E0BFB8
+.vertical-carousel:hover .carousel-inner {
+animation-play-state: paused;
+}
+
+@keyframes scrollY {
+0% { transform: translateY(0); }
+100% { transform: translateY(-50%); }
+}
+
+#proj-grid::-webkit-scrollbar { height: 4px; }
+#proj-grid::-webkit-scrollbar-thumb { background: #E0BFB8; }
+
+.nav-link {
+transition: color .3s;
+}
+
+.nav-link:hover {
+color: #E0BFB8;
 }
 
 </style>
-
 </head>
-
 
 <body class="bg-onyx text-zinc-300 antialiased">
 
-<!-- background glow -->
+<!-- Background glow -->
 
-<div class="fixed inset-0 -z-10">
-
+<div class="fixed inset-0 -z-10 pointer-events-none">
 <div class="absolute w-[600px] h-[600px] bg-roseGold/20 blur-[140px] rounded-full top-[-200px] left-[-200px]"></div>
-
 <div class="absolute w-[600px] h-[600px] bg-roseGold/10 blur-[140px] rounded-full bottom-[-200px] right-[-200px]"></div>
-
 </div>
 
+<!-- Navigation -->
 
-<!-- NAV -->
+<nav class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-max max-w-[95%]">
+<div class="glass px-5 md:px-8 py-3 rounded-full flex gap-5 md:gap-10 text-[10px] md:text-xs uppercase tracking-widest overflow-x-auto">
 
-<nav class="fixed top-8 left-1/2 -translate-x-1/2 z-50">
-
-<div class="glass px-8 py-3 rounded-full flex gap-10 text-xs uppercase tracking-widest">
-
-<a href="#PERSONAL">Intro</a>
-<a href="#EXPERIENCE">Experience</a>
-<a href="#PROJECTS">Projects</a>
-<a href="#SKILLS">Skills</a>
+<a href="#PERSONAL" class="nav-link">Intro</a>
+<a href="#EXPERIENCE" class="nav-link">Experience</a>
+<a href="#PROJECTS" class="nav-link">Projects</a>
+<a href="#EDUCATION" class="nav-link">Education</a>
+<a href="#SKILLS" class="nav-link">Skills</a>
 
 </div>
-
 </nav>
-
 
 <main class="max-w-6xl mx-auto px-6 py-20 space-y-40">
 
-
 <!-- HERO -->
 
-<section id="PERSONAL" class="reveal-up min-h-[80vh] flex flex-col justify-center pt-24">
+<section id="PERSONAL" class="reveal-up min-h-[85vh] flex flex-col justify-center pt-24">
 
 <div class="grid lg:grid-cols-12 gap-16 items-center">
 
 <div class="lg:col-span-7">
 
-<h1 id="name" class="text-5xl font-bold text-white"></h1>
+<p class="text-roseGold text-xs tracking-[0.4em] uppercase mb-5">
+Hello, I'm
+</p>
 
-<h2 id="role" class="text-2xl rose-gradient font-serif italic mb-6"></h2>
+<h1 id="name" class="text-5xl md:text-6xl font-bold text-white mb-3"></h1>
 
-<p id="summary" class="text-zinc-400 leading-relaxed mb-10"></p>
+<h2 id="role" class="text-2xl md:text-3xl rose-gradient font-serif italic mb-6"></h2>
 
-<div id="contact-list" class="grid md:grid-cols-2 gap-3 text-xs uppercase tracking-wider"></div>
+<p id="summary" class="text-zinc-400 leading-relaxed mb-10 max-w-xl"></p>
+
+<div id="contact-list" class="grid md:grid-cols-2 gap-4 text-xs tracking-wide"></div>
+
+<div id="social-links" class="flex flex-wrap gap-5 mt-8 text-xs uppercase tracking-widest"></div>
 
 </div>
-
 
 <div class="lg:col-span-5">
 
-<div class="img-box">
-
+<div class="img-box border border-roseGold/20 shadow-2xl shadow-roseGold/10">
 <div id="slider"></div>
-
 </div>
 
 </div>
 
 </div>
-
 </section>
-
-
 
 <!-- EXPERIENCE -->
 
 <section id="EXPERIENCE" class="reveal-left space-y-10">
 
-<h2 class="text-[11px] uppercase tracking-[0.4em] text-roseGold">
+<div>
+<p class="text-[11px] uppercase tracking-[0.4em] text-roseGold mb-3">
+Career Journey
+</p>
 
-Professional Experience
-
-</h2>
+<h2 class="text-3xl text-white font-bold">Professional Experience</h2>
+</div>
 
 <div id="exp-container" class="space-y-6"></div>
 
 </section>
 
-
-
 <!-- PROJECTS -->
 
 <section id="PROJECTS" class="reveal-zoom space-y-10">
 
-<h2 class="text-[11px] uppercase tracking-[0.4em] text-roseGold text-right">
+<div class="text-right">
+<p class="text-[11px] uppercase tracking-[0.4em] text-roseGold mb-3">
+Selected Work
+</p>
 
-Projects
+<h2 class="text-3xl text-white font-bold">Projects</h2>
+</div>
 
-</h2>
-
-<div id="proj-grid" class="flex gap-6 overflow-x-auto pb-4"></div>
+<div id="proj-grid" class="flex gap-6 overflow-x-auto pb-5"></div>
 
 </section>
-
-
 
 <!-- EDUCATION + SKILLS -->
 
 <div class="grid lg:grid-cols-12 gap-6">
 
+<!-- Education -->
 
-<!-- education -->
-
-<div id="EDUCATION" class="lg:col-span-5 glass p-10 rounded-[2rem]">
+<div id="EDUCATION" class="lg:col-span-5 glass p-8 md:p-10 rounded-[2rem] reveal-left">
 
 <h2 class="text-xs uppercase tracking-widest text-roseGold mb-8">
-
 Education
-
 </h2>
 
-<div id="edu-list" class="space-y-6"></div>
+<div id="edu-list" class="space-y-7"></div>
 
 </div>
-
-
 
 <div class="lg:col-span-7 space-y-6">
 
+<!-- Skills -->
 
-<!-- skills -->
+<div id="SKILLS" class="glass p-8 md:p-10 rounded-[2rem] reveal-up">
 
-<div id="SKILLS" class="glass p-10 rounded-[2rem]">
-
-<h2 class="text-xs uppercase tracking-widest mb-6">
-
-Skills
-
+<h2 class="text-xs uppercase tracking-widest text-roseGold mb-6">
+Technical Skills
 </h2>
 
 <div class="vertical-carousel">
-
 <div id="skill-cloud" class="carousel-inner space-y-3 text-sm"></div>
-
 </div>
 
 </div>
-
-
 
 <div class="grid md:grid-cols-2 gap-6">
 
-
-<!-- training -->
+<!-- Training -->
 
 <div id="TRAINING" class="glass p-8 rounded-[2rem]">
 
-<h2 class="text-xs uppercase tracking-widest text-roseGold mb-4">
-
+<h2 class="text-xs uppercase tracking-widest text-roseGold mb-5">
 Training & Certification
-
 </h2>
 
 <div class="vertical-carousel">
-
-<div id="train-list" class="carousel-inner space-y-3 text-sm"></div>
-
+<div id="train-list" class="carousel-inner space-y-4 text-sm"></div>
 </div>
 
 </div>
 
-
-
-<!-- languages -->
+<!-- Languages -->
 
 <div id="LANGS" class="glass p-8 rounded-[2rem]">
 
-<h2 class="text-xs uppercase tracking-widest text-roseGold mb-4">
-
+<h2 class="text-xs uppercase tracking-widest text-roseGold mb-5">
 Languages
-
 </h2>
 
-<div id="lang-list" class="space-y-2"></div>
-
-<div id="achieve-box" class="mt-6 pt-6 border-t border-white/10 text-xs italic"></div>
+<div id="lang-list" class="space-y-3 text-sm"></div>
 
 </div>
 
@@ -292,16 +272,34 @@ Languages
 
 </div>
 
+<!-- ACHIEVEMENT -->
+
+<section id="ACHIEVEMENTS" class="reveal-up">
+
+<div class="glass p-8 md:p-12 rounded-[2rem]">
+
+<p class="text-roseGold text-xs uppercase tracking-[0.4em] mb-5">
+Recognition
+</p>
+
+<h2 class="text-3xl font-bold text-white mb-5">
+Achievement
+</h2>
+
+<div id="achieve-box" class="text-zinc-400 leading-relaxed max-w-3xl"></div>
+
+</div>
+
+</section>
 
 </main>
 
+<footer class="py-16 text-center text-xs tracking-[0.3em] text-zinc-600 border-t border-white/10">
 
-<footer class="py-16 text-center text-xs tracking-[0.4em] text-zinc-600 border-t border-white/10">
-
-Thomson Wilson • Kerala • 2026
+<p>THOMSON WILSON</p>
+<p class="mt-3">Software Developer • Kerala • 2026</p>
 
 </footer>
-
 
 <script src="script.js"></script>
 
