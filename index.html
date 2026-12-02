@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,215 +10,273 @@
 
 <script src="https://cdn.tailwindcss.com"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;500;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 
 <script>
 tailwind.config = {
-    theme: {
-        extend: {
-            fontFamily: {
-                sans: ['Outfit', 'sans-serif'],
-                serif: ['Playfair Display', 'serif']
-            },
-            colors: {
-                roseGold: '#E0BFB8',
-                onyx: '#0A0A0A',
-                charcoal: '#121212'
-            }
-        }
-    }
+theme: {
+extend: {
+fontFamily: {
+sans: ['Outfit', 'sans-serif'],
+serif: ['Playfair Display', 'serif']
+},
+colors: {
+roseGold: '#E0BFB8',
+onyx: '#0A0A0A',
+charcoal: '#121212'
+}
+}
+}
 }
 </script>
 
 <style>
 
 html {
-    scroll-behavior: smooth;
+scroll-behavior: smooth;
 }
 
 body {
-    overflow-x: hidden;
+overflow-x: hidden;
 }
 
-/* Scroll animations */
-
-.reveal-up,
-.reveal-left,
-.reveal-zoom {
-    opacity: 0;
-    transition: opacity 1s ease, transform 1s ease;
+::selection {
+background: #E0BFB8;
+color: #0A0A0A;
 }
 
-.reveal-up {
-    transform: translateY(40px);
+/* Background */
+
+.bg-glow {
+position: fixed;
+inset: 0;
+z-index: -1;
+pointer-events: none;
+overflow: hidden;
 }
 
-.reveal-left {
-    transform: translateX(-40px);
+.glow-one {
+position: absolute;
+width: 550px;
+height: 550px;
+background: rgba(224,191,184,.12);
+filter: blur(150px);
+border-radius: 50%;
+top: -200px;
+left: -180px;
 }
 
-.reveal-zoom {
-    transform: scale(.95);
+.glow-two {
+position: absolute;
+width: 500px;
+height: 500px;
+background: rgba(179,139,130,.10);
+filter: blur(150px);
+border-radius: 50%;
+bottom: -200px;
+right: -150px;
 }
 
-.revealed {
-    opacity: 1;
-    transform: translate(0) scale(1);
+/* Navigation */
+
+.glass-nav {
+background: rgba(15,15,15,.82);
+backdrop-filter: blur(20px);
+border: 1px solid rgba(224,191,184,.18);
+box-shadow: 0 10px 40px rgba(0,0,0,.3);
 }
 
-/* Glass effect */
-
-.glass {
-    background: rgba(18,18,18,.75);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(224,191,184,.15);
+.nav-link {
+transition: .3s;
 }
 
-/* Rose gradient */
+.nav-link:hover {
+color: #E0BFB8;
+}
+
+/* Gradient */
 
 .rose-gradient {
-    background: linear-gradient(135deg,#E0BFB8,#B38B82);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+background: linear-gradient(120deg,#F1D8D1,#B38B82);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
 }
 
 /* Hero image */
 
 .img-box {
-    position: relative;
-    height: 480px;
-    overflow: hidden;
-    border-radius: 2rem;
+position: relative;
+height: 470px;
+overflow: hidden;
+border-radius: 24px;
+border: 1px solid rgba(224,191,184,.25);
+background: #121212;
+}
+
+.img-box::after {
+content: "";
+position: absolute;
+inset: 0;
+border: 1px solid rgba(224,191,184,.15);
+border-radius: inherit;
+pointer-events: none;
 }
 
 .slide {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity 1.2s ease;
+position: absolute;
+width: 100%;
+height: 100%;
+object-fit: cover;
+opacity: 0;
+transition: opacity 1.2s ease;
 }
 
-.slide.is-active {
-    opacity: 1;
+.slide.is-active,
+.slide.active {
+opacity: 1;
 }
 
-/* Vertical carousel */
+/* Cards */
+
+.glass {
+background: rgba(20,20,20,.78);
+backdrop-filter: blur(15px);
+border: 1px solid rgba(224,191,184,.13);
+}
+
+.card-hover {
+transition: transform .35s ease, border-color .35s ease;
+}
+
+.card-hover:hover {
+transform: translateY(-5px);
+border-color: rgba(224,191,184,.5);
+}
+
+/* Experience timeline */
+
+.timeline-line {
+border-left: 1px solid rgba(224,191,184,.3);
+}
+
+.timeline-dot {
+position: absolute;
+width: 11px;
+height: 11px;
+background: #E0BFB8;
+border-radius: 50%;
+left: -6px;
+top: 6px;
+box-shadow: 0 0 15px rgba(224,191,184,.5);
+}
+
+/* Carousels */
 
 .vertical-carousel {
-    height: 160px;
-    overflow: hidden;
-    position: relative;
+height: 155px;
+overflow: hidden;
+position: relative;
 }
 
 .carousel-inner {
-    position: absolute;
-    width: 100%;
-    animation: scrollY 18s linear infinite;
+position: absolute;
+width: 100%;
+animation: scrollY 18s linear infinite;
 }
 
 .vertical-carousel:hover .carousel-inner {
-    animation-play-state: paused;
+animation-play-state: paused;
 }
 
 @keyframes scrollY {
-    0% {
-        transform: translateY(0);
-    }
-
-    100% {
-        transform: translateY(-50%);
-    }
+0% { transform: translateY(0); }
+100% { transform: translateY(-50%); }
 }
 
-/* Project scrollbar */
+/* Projects scrollbar */
 
 #proj-grid::-webkit-scrollbar {
-    height: 4px;
+height: 4px;
 }
 
 #proj-grid::-webkit-scrollbar-thumb {
-    background: #E0BFB8;
-    border-radius: 10px;
+background: #E0BFB8;
+border-radius: 10px;
 }
 
-#proj-grid::-webkit-scrollbar-track {
-    background: #222;
+/* Reveal animations */
+
+.reveal-up,
+.reveal-left,
+.reveal-zoom {
+opacity: 0;
+transition: 1s;
 }
 
-/* Navigation */
-
-.nav-link {
-    transition: color .3s;
-    white-space: nowrap;
+.reveal-up {
+transform: translateY(35px);
 }
 
-.nav-link:hover {
-    color: #E0BFB8;
+.reveal-left {
+transform: translateX(-35px);
 }
 
-/* Experience cards */
-
-.experience-card {
-    transition: transform .4s ease, border-color .4s ease;
+.reveal-zoom {
+transform: scale(.96);
 }
 
-.experience-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(224,191,184,.5);
+.revealed,
+.active {
+opacity: 1;
+transform: translate(0) scale(1);
 }
 
 /* Mobile */
 
 @media(max-width:768px) {
 
-    .img-box {
-        height: 380px;
-    }
+.img-box {
+height: 390px;
+}
 
-    main {
-        padding-top: 100px;
-    }
+.hero-title {
+font-size: 43px;
+}
 
 }
 
 @media(prefers-reduced-motion:reduce) {
 
-    html {
-        scroll-behavior: auto;
-    }
+html {
+scroll-behavior: auto;
+}
 
-    .reveal-up,
-    .reveal-left,
-    .reveal-zoom {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
+.reveal-up,
+.reveal-left,
+.reveal-zoom {
+opacity: 1;
+transform: none;
+transition: none;
+}
 
-    .carousel-inner {
-        animation: none;
-        position: relative;
-    }
+.carousel-inner {
+animation: none;
+}
 
 }
 
 </style>
-
 </head>
+
 
 <body class="bg-onyx text-zinc-300 antialiased">
 
-<!-- BACKGROUND GLOW -->
 
-<div class="fixed inset-0 -z-10 pointer-events-none">
+<!-- BACKGROUND -->
 
-    <div class="absolute w-[600px] h-[600px] bg-roseGold/20 blur-[140px] rounded-full top-[-200px] left-[-200px]"></div>
-
-    <div class="absolute w-[600px] h-[600px] bg-roseGold/10 blur-[140px] rounded-full bottom-[-200px] right-[-200px]"></div>
-
+<div class="bg-glow">
+<div class="glow-one"></div>
+<div class="glow-two"></div>
 </div>
 
 
@@ -225,211 +284,312 @@ body {
 
 <nav class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-max max-w-[95%]">
 
-    <div class="glass px-5 md:px-8 py-3 rounded-full flex gap-5 md:gap-10 text-[10px] md:text-xs uppercase tracking-widest overflow-x-auto">
+<div class="glass-nav px-5 md:px-8 py-3 rounded-full flex items-center gap-5 md:gap-9 text-[10px] md:text-xs uppercase tracking-widest">
 
-        <a href="#PERSONAL" class="nav-link">Intro</a>
+<a href="#PERSONAL" class="nav-link">Home</a>
+<a href="#EXPERIENCE" class="nav-link">Experience</a>
+<a href="#PROJECTS" class="nav-link">Projects</a>
+<a href="#EDUCATION" class="nav-link">Education</a>
+<a href="#SKILLS" class="nav-link">Skills</a>
 
-        <a href="#EXPERIENCE" class="nav-link">Experience</a>
-
-        <a href="#PROJECTS" class="nav-link">Projects</a>
-
-        <a href="#EDUCATION" class="nav-link">Education</a>
-
-        <a href="#SKILLS" class="nav-link">Skills</a>
-
-    </div>
+</div>
 
 </nav>
 
 
-<main class="max-w-6xl mx-auto px-6 py-20 space-y-40">
+<main class="max-w-6xl mx-auto px-6 pt-28 pb-20 space-y-36">
 
 
 <!-- HERO SECTION -->
 
-<section id="PERSONAL" class="reveal-up min-h-[85vh] flex flex-col justify-center pt-24">
+<section id="PERSONAL" class="reveal-up min-h-[80vh] flex items-center">
 
-    <div class="grid lg:grid-cols-12 gap-16 items-center">
+<div class="grid lg:grid-cols-12 gap-14 items-center w-full">
 
-        <div class="lg:col-span-7">
 
-            <p class="text-roseGold text-xs tracking-[0.4em] uppercase mb-5">
-                Hello, I'm
-            </p>
+<!-- INTRO -->
 
-            <h1 id="name" class="text-5xl md:text-6xl font-bold text-white mb-3"></h1>
+<div class="lg:col-span-7">
 
-            <h2 id="role" class="text-2xl md:text-3xl rose-gradient font-serif italic mb-6"></h2>
+<div class="flex items-center gap-3 mb-7">
 
-            <p id="summary" class="text-zinc-400 leading-relaxed mb-10 max-w-xl"></p>
+<span class="w-8 h-px bg-roseGold"></span>
 
-            <div id="contact-list" class="grid md:grid-cols-2 gap-4 text-xs tracking-wide"></div>
-
-            <div id="social-links" class="flex flex-wrap gap-5 mt-8 text-xs uppercase tracking-widest"></div>
-
-        </div>
-
-
-        <div class="lg:col-span-5">
-
-            <div class="img-box border border-roseGold/20 shadow-2xl shadow-roseGold/10">
-
-                <div id="slider"></div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- EXPERIENCE SECTION -->
-
-<!-- Kept visible independently of scroll animation -->
-
-<section id="EXPERIENCE" class="space-y-10">
-
-    <div>
-
-        <p class="text-[11px] uppercase tracking-[0.4em] text-roseGold mb-3">
-            Career Journey
-        </p>
-
-        <h2 class="text-3xl text-white font-bold">
-            Professional Experience
-        </h2>
-
-    </div>
-
-    <div id="exp-container" class="space-y-6">
-
-        <!-- Experience will be loaded here -->
-
-    </div>
-
-</section>
-
-
-<!-- PROJECTS SECTION -->
-
-<section id="PROJECTS" class="reveal-zoom space-y-10">
-
-    <div class="text-right">
-
-        <p class="text-[11px] uppercase tracking-[0.4em] text-roseGold mb-3">
-            Selected Work
-        </p>
-
-        <h2 class="text-3xl text-white font-bold">
-            Projects
-        </h2>
-
-    </div>
-
-    <div id="proj-grid" class="flex gap-6 overflow-x-auto pb-5">
-
-    </div>
-
-</section>
-
-
-<!-- EDUCATION AND SKILLS -->
-
-<div class="grid lg:grid-cols-12 gap-6">
-
-
-    <!-- EDUCATION -->
-
-    <div id="EDUCATION" class="lg:col-span-5 glass p-8 md:p-10 rounded-[2rem] reveal-left">
-
-        <h2 class="text-xs uppercase tracking-widest text-roseGold mb-8">
-            Education
-        </h2>
-
-        <div id="edu-list" class="space-y-7"></div>
-
-    </div>
-
-
-    <div class="lg:col-span-7 space-y-6">
-
-
-        <!-- SKILLS -->
-
-        <div id="SKILLS" class="glass p-8 md:p-10 rounded-[2rem] reveal-up">
-
-            <h2 class="text-xs uppercase tracking-widest text-roseGold mb-6">
-                Technical Skills
-            </h2>
-
-            <div class="vertical-carousel">
-
-                <div id="skill-cloud" class="carousel-inner space-y-3 text-sm"></div>
-
-            </div>
-
-        </div>
-
-
-        <div class="grid md:grid-cols-2 gap-6">
-
-
-            <!-- TRAINING -->
-
-            <div id="TRAINING" class="glass p-8 rounded-[2rem]">
-
-                <h2 class="text-xs uppercase tracking-widest text-roseGold mb-5">
-                    Training & Certification
-                </h2>
-
-                <div class="vertical-carousel">
-
-                    <div id="train-list" class="carousel-inner space-y-4 text-sm"></div>
-
-                </div>
-
-            </div>
-
-
-            <!-- LANGUAGES -->
-
-            <div id="LANGS" class="glass p-8 rounded-[2rem]">
-
-                <h2 class="text-xs uppercase tracking-widest text-roseGold mb-5">
-                    Languages
-                </h2>
-
-                <div id="lang-list" class="space-y-3 text-sm"></div>
-
-            </div>
-
-
-        </div>
-
-    </div>
+<p class="text-roseGold text-xs uppercase tracking-[0.35em]">
+Welcome to my portfolio
+</p>
 
 </div>
+
+
+<h1 id="name" class="hero-title text-5xl md:text-7xl font-bold text-white leading-tight mb-4"></h1>
+
+
+<h2 id="role" class="text-2xl md:text-3xl rose-gradient font-serif italic mb-7"></h2>
+
+
+<p id="summary" class="text-zinc-400 leading-8 text-sm md:text-base max-w-xl mb-9"></p>
+
+
+<div class="w-16 h-px bg-roseGold/40 mb-8"></div>
+
+
+<div id="contact-list" class="grid md:grid-cols-2 gap-x-5 gap-y-5 text-xs tracking-wide"></div>
+
+
+<div id="social-links" class="flex flex-wrap gap-7 mt-9 text-xs uppercase tracking-widest"></div>
+
+
+</div>
+
+
+<!-- PROFILE IMAGE -->
+
+<div class="lg:col-span-5 relative">
+
+<div class="absolute -inset-3 border border-roseGold/20 rounded-[30px] rotate-3"></div>
+
+<div class="img-box relative z-10 shadow-2xl shadow-roseGold/5">
+
+<div id="slider"></div>
+
+</div>
+
+<div class="absolute -bottom-5 -right-3 glass px-6 py-4 rounded-xl z-20">
+
+<p class="text-roseGold text-[10px] uppercase tracking-widest">
+Based in
+</p>
+
+<p class="text-white text-sm mt-1">
+Kerala, India
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- EXPERIENCE -->
+
+<section id="EXPERIENCE" class="space-y-12">
+
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+
+<div>
+
+<p class="text-roseGold text-[10px] uppercase tracking-[0.4em] mb-4">
+My Professional Journey
+</p>
+
+<h2 class="text-3xl md:text-4xl font-bold text-white">
+Work Experience<span class="text-roseGold">.</span>
+</h2>
+
+</div>
+
+<p class="text-zinc-500 text-sm max-w-xs">
+My professional journey in web development, technology and IT administration.
+</p>
+
+</div>
+
+
+<div id="exp-container" class="space-y-6 timeline-line ml-2 pl-7">
+
+<!-- Experience loaded from script.js -->
+
+</div>
+
+</section>
+
+
+
+<!-- PROJECTS -->
+
+<section id="PROJECTS" class="reveal-zoom space-y-12">
+
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+
+<div>
+
+<p class="text-roseGold text-[10px] uppercase tracking-[0.4em] mb-4">
+What I've Built
+</p>
+
+<h2 class="text-3xl md:text-4xl font-bold text-white">
+Featured Projects<span class="text-roseGold">.</span>
+</h2>
+
+</div>
+
+<p class="text-zinc-500 text-sm">
+Selected academic and development projects.
+</p>
+
+</div>
+
+
+<div id="proj-grid" class="flex gap-6 overflow-x-auto pb-6">
+
+</div>
+
+</section>
+
+
+
+<!-- EDUCATION + SKILLS -->
+
+<div class="grid lg:grid-cols-12 gap-7">
+
+
+<!-- EDUCATION -->
+
+<div id="EDUCATION" class="lg:col-span-5 glass p-8 md:p-10 rounded-3xl reveal-left">
+
+<div class="mb-9">
+
+<p class="text-roseGold text-[10px] uppercase tracking-[0.35em] mb-3">
+Academic Background
+</p>
+
+<h2 class="text-2xl font-bold text-white">
+Education<span class="text-roseGold">.</span>
+</h2>
+
+</div>
+
+
+<div id="edu-list" class="space-y-8">
+
+</div>
+
+</div>
+
+
+
+<!-- SKILLS AND OTHER INFORMATION -->
+
+<div class="lg:col-span-7 space-y-7">
+
+
+<!-- SKILLS -->
+
+<div id="SKILLS" class="glass p-8 md:p-10 rounded-3xl reveal-up">
+
+<p class="text-roseGold text-[10px] uppercase tracking-[0.35em] mb-3">
+My Expertise
+</p>
+
+<h2 class="text-2xl font-bold text-white mb-7">
+Technical Skills<span class="text-roseGold">.</span>
+</h2>
+
+
+<div class="vertical-carousel">
+
+<div id="skill-cloud" class="carousel-inner space-y-4 text-sm">
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- TRAINING AND LANGUAGES -->
+
+<div class="grid md:grid-cols-2 gap-7">
+
+
+<!-- CERTIFICATIONS -->
+
+<div id="TRAINING" class="glass p-8 rounded-3xl">
+
+<p class="text-roseGold text-[10px] uppercase tracking-[0.3em] mb-3">
+Learning
+</p>
+
+<h2 class="text-lg font-bold text-white mb-6">
+Certifications
+</h2>
+
+
+<div class="vertical-carousel">
+
+<div id="train-list" class="carousel-inner space-y-4 text-sm">
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- LANGUAGES -->
+
+<div id="LANGS" class="glass p-8 rounded-3xl">
+
+<p class="text-roseGold text-[10px] uppercase tracking-[0.3em] mb-3">
+Communication
+</p>
+
+<h2 class="text-lg font-bold text-white mb-6">
+Languages
+</h2>
+
+
+<div id="lang-list" class="space-y-4 text-sm">
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
 
 
 <!-- ACHIEVEMENT -->
 
 <section id="ACHIEVEMENTS" class="reveal-up">
 
-    <div class="glass p-8 md:p-12 rounded-[2rem]">
+<div class="glass rounded-3xl p-8 md:p-12 relative overflow-hidden">
 
-        <p class="text-roseGold text-xs uppercase tracking-[0.4em] mb-5">
-            Recognition
-        </p>
+<div class="absolute right-0 top-0 text-[150px] leading-none text-roseGold/[0.04] font-serif pointer-events-none">
+"
+</div>
 
-        <h2 class="text-3xl font-bold text-white mb-5">
-            Achievement
-        </h2>
 
-        <div id="achieve-box" class="text-zinc-400 leading-relaxed max-w-3xl"></div>
+<div class="relative z-10">
 
-    </div>
+<p class="text-roseGold text-[10px] uppercase tracking-[0.4em] mb-5">
+Recognition & Contribution
+</p>
+
+<h2 class="text-3xl font-bold text-white mb-6">
+Achievement<span class="text-roseGold">.</span>
+</h2>
+
+<div id="achieve-box" class="text-zinc-400 leading-8 text-sm md:text-base max-w-3xl">
+
+</div>
+
+</div>
+
+</div>
 
 </section>
 
@@ -437,18 +597,40 @@ body {
 </main>
 
 
+
 <!-- FOOTER -->
 
-<footer class="py-16 text-center text-xs tracking-[0.3em] text-zinc-600 border-t border-white/10">
+<footer class="border-t border-white/10 py-12">
 
-    <p>THOMSON WILSON</p>
+<div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-5">
 
-    <p class="mt-3">Software Developer • Kerala • 2026</p>
+<div>
+
+<p class="text-white font-bold tracking-widest">
+THOMSON WILSON
+</p>
+
+<p class="text-zinc-600 text-xs mt-2">
+Software Developer
+</p>
+
+</div>
+
+
+<p class="text-zinc-600 text-[10px] tracking-[0.25em] uppercase">
+Designed with passion • Kerala • 2026
+</p>
+
+
+<a href="#PERSONAL" class="text-roseGold text-xs uppercase tracking-widest hover:text-white transition">
+Back to top ↑
+</a>
+
+</div>
 
 </footer>
 
 
-<!-- JAVASCRIPT -->
 
 <script src="script.js"></script>
 
